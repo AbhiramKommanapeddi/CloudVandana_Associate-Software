@@ -7,15 +7,26 @@ import DeleteConfirmModal from './components/DeleteConfirmModal';
 import SetupGuideModal from './components/SetupGuideModal';
 import Toast from './components/Toast';
 import { api } from './services/api';
+import { OBJECT_CONFIGS } from './services/mockData';
 
 const PAGE_SIZE = 20;
+
+const INITIAL_OBJECTS = Object.values(OBJECT_CONFIGS).map(obj => ({
+  name: obj.name,
+  label: obj.label,
+  singular: obj.singular,
+  description: obj.description,
+  icon: obj.icon,
+  color: obj.color,
+  fieldsCount: obj.fields.length
+}));
 
 export default function App() {
   // State
   const [authStatus, setAuthStatus] = useState(null);
-  const [objects, setObjects] = useState([]);
+  const [objects, setObjects] = useState(INITIAL_OBJECTS);
   const [selectedObject, setSelectedObject] = useState('Account');
-  const [objectConfig, setObjectConfig] = useState(null);
+  const [objectConfig, setObjectConfig] = useState(OBJECT_CONFIGS['Account']);
   
   // Records & Pagination
   const [records, setRecords] = useState([]);
@@ -89,6 +100,7 @@ export default function App() {
         setOffset(data.records?.length || 0);
       } catch (err) {
         if (!isCancelled) {
+          setObjectConfig(OBJECT_CONFIGS[selectedObject] || null);
           showToast(err.message, 'error');
         }
       } finally {
