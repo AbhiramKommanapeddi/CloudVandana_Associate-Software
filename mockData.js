@@ -161,7 +161,6 @@ export const OBJECT_CONFIGS = {
   }
 };
 
-// Generate realistic mock records for demo and testing mode (35+ records each for scroll pagination)
 const generateMockAccounts = () => {
   const industries = ['Technology', 'Finance', 'Healthcare', 'Manufacturing', 'Consulting', 'Energy', 'Retail', 'Education'];
   const types = ['Customer - Direct', 'Customer - Channel', 'Prospect', 'Technology Partner'];
@@ -398,8 +397,7 @@ const generateMockCases = () => {
   }));
 };
 
-// Global in-memory storage for mock data
-export const mockStore = {
+export const clientMockStore = {
   Account: generateMockAccounts(),
   Opportunity: generateMockOpportunities(),
   Lead: generateMockLeads(),
